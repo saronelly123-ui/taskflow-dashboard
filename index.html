@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>TaskFlow Dashboard</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+
+    <h1>TaskFlow</h1>
+
+    <div class="nav-controls">
+
+      <!-- SEARCH -->
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Search tasks..."
+      >
+
+      <!-- FILTER -->
+      <select id="categoryFilter">
+
+        <option value="all">
+          All
+        </option>
+
+        <option value="work">
+          Work
+        </option>
+
+        <option value="personal">
+          Personal
+        </option>
+
+        <option value="school">
+          School
+        </option>
+
+      </select>
+
+      <!-- THEME TOGGLE -->
+      <button id="themeToggle">
+        🌙
+      </button>
+
+      <!-- ADD TASK -->
+      <button id="newTaskBtn">
+        + New Task
+      </button>
+
+    </div>
+
+  </header>
+
+  <!-- ANALYTICS -->
+  <section class="analytics">
+
+    <div class="analytics-card">
+
+      <h3>Total Tasks</h3>
+
+      <p id="totalTasks">0</p>
+
+    </div>
+
+    <div class="analytics-card">
+
+      <h3>Completed</h3>
+
+      <p id="completedTasks">0</p>
+
+    </div>
+
+    <div class="analytics-card">
+
+      <h3>Pending</h3>
+
+      <p id="pendingTasks">0</p>
+
+    </div>
+
+  </section>
+
+  <!-- BOARD -->
+  <main
+    class="board-wrapper"
+    id="boardWrapper"
+  >
+
+    <!-- TODO -->
+    <section class="column">
+
+      <h2>To Do</h2>
+
+      <div
+        class="task-list"
+        id="todo"
+      ></div>
+
+    </section>
+
+    <!-- IN PROGRESS -->
+    <section class="column">
+
+      <h2>In Progress</h2>
+
+      <div
+        class="task-list"
+        id="progress"
+      ></div>
+
+    </section>
+
+    <!-- DONE -->
+    <section class="column">
+
+      <h2>Done</h2>
+
+      <div
+        class="task-list"
+        id="done"
+      ></div>
+
+    </section>
+
+  </main>
+
+  <!-- MODAL -->
+  <div
+    class="modal hidden"
+    id="taskModal"
+  >
+
+    <div class="modal-content">
+
+      <h2>Create New Task</h2>
+
+      <form id="taskForm">
+
+        <input
+          type="text"
+          id="taskTitle"
+          placeholder="Task title"
+          required
+        >
+
+        <select id="taskCategory">
+
+          <option value="work">
+            Work
+          </option>
+
+          <option value="personal">
+            Personal
+          </option>
+
+          <option value="school">
+            School
+          </option>
+
+        </select>
+
+        <select id="taskPriority">
+
+          <option value="low">
+            Low Priority
+          </option>
+
+          <option value="medium">
+            Medium Priority
+          </option>
+
+          <option value="high">
+            High Priority
+          </option>
+
+        </select>
+
+        <button type="submit">
+          Add Task
+        </button>
+
+      </form>
+
+    </div>
+
+  </div>
+
+  <script src="javascript.js"></script>
+
+</body>
+</html>
